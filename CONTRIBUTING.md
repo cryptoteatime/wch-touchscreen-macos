@@ -12,6 +12,7 @@ Preserve the [MIT license](LICENSE), upstream history, and [author credits](THIR
 swift test
 python3 Scripts/test-regressions.py
 python3 Scripts/test-launch-agent.py
+python3 Scripts/test-upstream-check.py
 python3 Scripts/build-app.py
 ```
 

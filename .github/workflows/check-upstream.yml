@@ -1,0 +1,30 @@
+name: Check upstream
+
+on:
+  schedule:
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-review-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.repository == 'cryptoteatime/wch-touchscreen-macos' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test report behavior
+        run: python3 Scripts/test-upstream-check.py
+      - name: Check upstream and update review report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 Scripts/check_upstream.py --publish

@@ -24,4 +24,17 @@ Hardware reports are checked at their original source. The Logicom Nomad Touch e
 
 ## Future updates
 
+[Check upstream](https://github.com/cryptoteatime/wch-touchscreen-macos/actions/workflows/check-upstream.yml) runs daily at **14:17 UTC** and can be run manually from GitHub Actions. It checks the default branches through GitHub's API and maintains one issue titled **Upstream updates awaiting review** in this repository. Unchanged results do not edit the issue or add comments. A newly detected upstream revision updates the report; integrating all pending commits closes it. Notes outside the report's marked section are preserved.
+
+The check reads commit metadata and has permission to write issues only in this repository. It cannot push commits, merge PRs, publish releases, or install the driver. It does not run upstream code. Upstream changes still require review on an integration branch, passing checks, and a separate decision to install a build.
+
+GitHub can delay scheduled runs and disables schedules in public repositories after 60 days without repository activity. If the report looks stale, check the workflow's run history and enable it again if needed. API failures fail the workflow rather than reporting that the fork is current.
+
+Preview a check locally without writing to GitHub:
+
+```sh
+python3 Scripts/check_upstream.py
+python3 Scripts/test-upstream-check.py
+```
+
 Merge upstream on a review branch, resolve differences in favor of documented behavior, and run the checks in [Contributing](../CONTRIBUTING.md#checks). Publish only after the Apple Silicon and Intel CI jobs pass. Installing a newly merged build and physically testing it are separate steps; passing CI does not establish hardware compatibility.
